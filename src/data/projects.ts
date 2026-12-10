@@ -77,6 +77,61 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "goutte",
+    name: {
+      fr: "Goutte",
+      en: "Goutte",
+    },
+    type: "Open-source",
+    status: "Live",
+    year: "2026",
+    oneLiner: {
+      fr: "Barre de recherche Liquid Glass pour macOS : apps, presse-papier, calculs et mots de passe, tout au clavier.",
+      en: "Liquid Glass search bar for macOS: apps, clipboard, maths and passwords, all from the keyboard.",
+    },
+    tags: ["Swift", "SwiftUI", "macOS", "Liquid Glass", "Open-source"],
+    cover: "/images/projects/goutte.webp",
+    links: [
+      { label: { fr: "Site web", en: "Website" }, href: "https://goutte-mac.vercel.app" },
+      { label: { fr: "GitHub", en: "GitHub" }, href: "https://github.com/croustibat/goutte" },
+      {
+        label: { fr: "Télécharger", en: "Download" },
+        href: "https://github.com/croustibat/goutte/releases/latest",
+      },
+    ],
+    mac: {
+      icon: "/images/apps/goutte.webp",
+      tagline: { fr: "Tout au clavier, en une goutte.", en: "Everything from the keyboard." },
+      tint: "linear-gradient(135deg, #0b1f4d 0%, #1d4ed8 60%, #38bdf8 100%)",
+      tone: "dark",
+      distribution: {
+        kind: "dmg",
+        href: "https://github.com/croustibat/goutte/releases/latest/download/Goutte.dmg",
+        version: "1.0.0",
+        notarized: true,
+      },
+      requires: { fr: "macOS 27 ou plus · Apple silicon", en: "macOS 27 or later · Apple silicon" },
+    },
+    highlights: {
+      fr: [
+        "Une barre en verre dont les boutons se détachent comme des gouttes d'eau — la recherche de macOS 26, reconstruite pour macOS 27",
+        "Apps : quelques lettres ou initiales, Entrée lance l'app — les plus utilisées remontent en premier",
+        "Presse-papier : historique des textes, images et fichiers copiés, avec aperçu complet et collage dans l'app d'origine",
+        "Calculs à la volée (12x8, 2^10, 100+20%) et mots de passe générés à la demande (« mdp 32 »)",
+        "Raccourcis réglables, avec une alerte si macOS les utilise déjà",
+        "Historique local, une seule connexion par jour pour les mises à jour — signée, notarisée, gratuite et open-source",
+      ],
+      en: [
+        "A glass bar whose buttons split off like water drops — the macOS 26 search bar, rebuilt for macOS 27",
+        "Apps: type a few letters or initials, Return launches the app — your most-used apps come first",
+        "Clipboard: history of copied text, images and files, with a full preview and paste back into the app you were in",
+        "Instant maths (12x8, 2^10, 100+20%) and passwords generated on demand (“mdp 32”)",
+        "Configurable shortcuts, with a warning when macOS already uses them",
+        "Local history, a single daily connection for updates — signed, notarized, free and open-source",
+      ],
+    },
+  },
+  {
     slug: "murmure",
     name: {
       fr: "Murmure",
@@ -188,7 +243,7 @@ export const projects: Project[] = [
       en: "LiquidMail",
     },
     type: "SaaS",
-    status: "In progress",
+    status: "Live",
     year: "2026",
     oneLiner: {
       fr: "Client Gmail natif pour macOS qui range vos mails par urgence — ce qui demande une action maintenant, et ce qui peut attendre.",
@@ -198,6 +253,11 @@ export const projects: Project[] = [
     cover: "/images/projects/liquidmail.webp",
     links: [
       { label: { fr: "Site web", en: "Website" }, href: "https://www.liquidmail.app" },
+      { label: { fr: "Mac App Store", en: "Mac App Store" }, href: "https://apps.apple.com/app/id6799862964" },
+      {
+        label: { fr: "Product Hunt", en: "Product Hunt" },
+        href: "https://www.producthunt.com/products/liquidmail?launch=liquidmail",
+      },
     ],
     mac: {
       icon: "/images/apps/liquidmail.webp",
@@ -206,7 +266,7 @@ export const projects: Project[] = [
       tagline: { fr: "Gmail, en mode focus.", en: "Gmail, focused." },
       tint: "linear-gradient(135deg, #e8f1ff 0%, #dbe7ff 50%, #e9e0ff 100%)",
       tone: "light",
-      distribution: { kind: "soon", href: "https://www.liquidmail.app" },
+      distribution: { kind: "appstore", href: "https://apps.apple.com/app/id6799862964" },
       requires: { fr: "macOS 26 ou plus", en: "macOS 26 or later" },
     },
     highlights: {
@@ -216,7 +276,7 @@ export const projects: Project[] = [
         "Quiet : newsletters et mails automatiques mis de côté pour libérer l'inbox",
         "Files : tous les fichiers de tous les comptes, avec recherche",
         "Agents via MCP, en local, avec validation manuelle avant chaque action",
-        "100% natif SwiftUI, identifiants dans le Keychain — sortie prévue sur le Mac App Store",
+        "100% natif SwiftUI, identifiants dans le Keychain — disponible sur le Mac App Store",
       ],
       en: [
         "Today: a digest of the last 24h — priority mail, conversations and attachments",
@@ -224,7 +284,7 @@ export const projects: Project[] = [
         "Quiet: newsletters and automated mail set aside to free up the inbox",
         "Files: every file from every account, searchable",
         "Local agents via MCP, with manual approval before every action",
-        "100% native SwiftUI, credentials stored in the Keychain — coming to the Mac App Store",
+        "100% native SwiftUI, credentials stored in the Keychain — available on the Mac App Store",
       ],
     },
   },
