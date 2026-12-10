@@ -15,7 +15,7 @@ const basePath = locale === "fr" ? "/fr" : "/en";
 const copy = {
   fr: {
     currentlyBuilding: "En ce moment :",
-    currentProject: "Sidecamp",
+    currentProject: "LiquidMail",
     currentStatus: "Live",
     heroTitle: "Je crée des apps et outils web —",
     heroSubtitle: "de l'idée au déploiement.",
@@ -61,7 +61,7 @@ const copy = {
   },
   en: {
     currentlyBuilding: "Currently building:",
-    currentProject: "Sidecamp",
+    currentProject: "LiquidMail",
     currentStatus: "Live",
     heroTitle: "I build web apps & tools —",
     heroSubtitle: "from idea to deployment.",
@@ -149,7 +149,7 @@ const t = copy[locale];
       {/* Handwritten-style label */}
       <div class="animate-on-scroll mb-6">
         <a
-          href={`${basePath}/work/sidecamp`}
+          href={`${basePath}/work/liquidmail`}
           class="group inline-block rotate-[-2deg] text-sm italic text-[rgb(var(--accent))] transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--accent))]"
         >
           {t.currentlyBuilding} <span class="underline decoration-dotted underline-offset-4">{t.currentProject}</span> <span class="arrow-bounce inline-block not-italic">→</span>
@@ -157,7 +157,7 @@ const t = copy[locale];
       </div>
 
       <h1 id="hero-title" class="animate-on-scroll stagger-1">
-        <span class="block text-5xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-7xl md:leading-[0.95]">
+        <span class="block font-(family-name:--font-bricolage) text-5xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-7xl md:leading-[0.95]">
           {t.heroTitle.replace('—', '')}
         </span>
         <span class="mt-2 block bg-gradient-to-r from-[rgb(var(--accent))] via-[rgb(var(--accent-secondary))] to-[rgb(var(--accent-tertiary))] bg-clip-text text-3xl font-light italic text-transparent md:text-5xl">
