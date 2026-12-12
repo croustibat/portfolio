@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: "https://baptiste.ultraviolettes.fr",
   trailingSlash: 'ignore',
+  // Astro 7 defaults to 'jsx', which strips spaces between inline elements; keep the v6 behaviour.
+  compressHTML: true,
   fonts: [{
     provider: fontProviders.google(),
     name: 'Bricolage Grotesque',
