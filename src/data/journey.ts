@@ -40,8 +40,8 @@ export const journey: JourneyStop[] = [
         period: "2002 – 2004",
         type: "education",
         description: {
-          fr: "Cursus d'ingénierie informatique et réseaux, orienté gestion de projet à l'international.",
-          en: "Computer engineering & networks degree with an international project-management focus.",
+          fr: "Diplôme d'ingénieur en informatique et réseaux, orienté gestion de projet à l'international. Mémoire sur la sécurisation du réseau d'une cité universitaire (RADIUS).",
+          en: "Engineering degree in computing & networks with an international project-management focus. Dissertation on securing a university residence network (RADIUS).",
         },
       },
     ],
@@ -160,8 +160,8 @@ export const journey: JourneyStop[] = [
         period: "2012 – 2013",
         type: "job",
         description: {
-          fr: "Création de la cellule R&D de Deezer à Berlin : fingerprinting audio (serveur d'empreintes Echoprint / Echonest), lecteur C/C++ sécurisé, enrichissement de métadonnées. Partenariats Echonest, Gracenote, Orange Labs, LIP6.",
-          en: "Built Deezer's R&D unit in Berlin: audio fingerprinting (Echoprint / Echonest print server), secure C/C++ player, metadata enrichment. Partnerships with Echonest, Gracenote, Orange Labs, LIP6.",
+          fr: "Création de la cellule R&D de Deezer à Berlin : fingerprinting audio (serveur d'empreintes Echoprint / Echonest), lecteur audio C++ avec flux chiffré, tests offensifs internes. Partenariats Echonest, Gracenote, Orange Labs, LIP6.",
+          en: "Built Deezer's R&D unit in Berlin: audio fingerprinting (Echoprint / Echonest print server), C++ audio player with an encrypted stream, internal offensive testing. Partnerships with Echonest, Gracenote, Orange Labs, LIP6.",
         },
       },
     ],
@@ -190,8 +190,8 @@ export const journey: JourneyStop[] = [
         period: "2021 – 2024",
         type: "job",
         description: {
-          fr: "Direction technique d'une agence tech & produit.",
-          en: "Technical direction of a tech & product agency.",
+          fr: "Direction technique d'une agence tech & produit. Politique de sensibilisation à la cybersécurité et formation des équipes.",
+          en: "Technical direction of a tech & product agency. Security awareness policy and team training.",
         },
       },
       {

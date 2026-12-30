@@ -11,6 +11,8 @@ export type Project = {
   links?: { label: I18nText; href: string }[];
   highlights: { fr: string[]; en: string[] };
   cover?: string;
+  /** Listed first on the home page, as a professional reference. */
+  featured?: boolean;
   mac?: MacApp;
 };
 
@@ -544,6 +546,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tolery",
+    featured: true,
     name: {
       fr: "Tolery.io",
       en: "Tolery.io",
@@ -614,6 +617,7 @@ export const projects: Project[] = [
   },
   {
     slug: "filament-job-monitor",
+    featured: true,
     name: {
       fr: "Filament Jobs Monitor",
       en: "Filament Jobs Monitor",
@@ -650,6 +654,7 @@ export const projects: Project[] = [
   },
   {
     slug: "deezer-rnd",
+    featured: true,
     name: {
       fr: "Deezer — Cellule R&D",
       en: "Deezer — R&D Unit",
@@ -658,30 +663,33 @@ export const projects: Project[] = [
     status: "Shipped",
     year: "2012-2013",
     oneLiner: {
-      fr: "Création et pilotage d'une cellule R&D à Berlin — recommandation musicale, partenariats académiques et industriels.",
-      en: "Creation and management of an R&D unit in Berlin — music recommendation, academic and industry partnerships.",
+      fr: "Création d'une cellule R&D à Berlin — lecteur audio C++ sécurisé, tests offensifs internes, partenariats de recherche.",
+      en: "Creation of an R&D unit in Berlin — secure C++ audio player, internal offensive testing, research partnerships.",
     },
-    tags: ["R&D", "Data", "C/C++", "Partenariats", "Recrutement"],
+    tags: ["R&D", "C/C++", "Cryptographie", "Sécurité", "Data"],
     cover: "/images/projects/deezer.jpeg",
     highlights: {
       fr: [
         "Création de la cellule R&D Deezer à Berlin",
         "Partenariats : Echonest, Gracenote, Orange Labs, LIP6 (Jussieu)",
         "Développement d'un serveur d'empreintes digitales audio (Echoprint)",
-        "Lecteur C/C++ sécurisé et enrichissement de métadonnées",
+        "Lecteur audio C++ : déchiffrement et réassemblage d'un flux chiffré côté serveur, repris par les équipes iOS et Android",
+        "Tests offensifs internes sur le backoffice, les bases de données et les serveurs, pour renforcer leur sécurité",
         "Recrutement de profils Data Analyst et Data Scientist",
       ],
       en: [
         "Creation of Deezer's R&D unit in Berlin",
         "Partnerships: Echonest, Gracenote, Orange Labs, LIP6 (Jussieu)",
         "Development of audio fingerprint server (Echoprint)",
-        "Secure C/C++ player and metadata enrichment",
+        "C++ audio player: decrypting and reassembling a server-side encrypted stream, reused by the iOS and Android teams",
+        "Internal offensive testing of the back office, databases and servers to strengthen their security",
         "Recruitment of Data Analyst and Data Scientist profiles",
       ],
     },
   },
   {
     slug: "matiere-noire",
+    featured: true,
     name: {
       fr: "Matière Noire",
       en: "Matière Noire",
