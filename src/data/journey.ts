@@ -160,8 +160,8 @@ export const journey: JourneyStop[] = [
         period: "2012 – 2013",
         type: "job",
         description: {
-          fr: "Création de la cellule R&D de Deezer à Berlin : fingerprinting audio (serveur d'empreintes Echoprint / Echonest), lecteur C/C++ sécurisé, enrichissement de métadonnées. Partenariats Echonest, Gracenote, Orange Labs, LIP6.",
-          en: "Built Deezer's R&D unit in Berlin: audio fingerprinting (Echoprint / Echonest print server), secure C/C++ player, metadata enrichment. Partnerships with Echonest, Gracenote, Orange Labs, LIP6.",
+          fr: "Création de la cellule R&D de Deezer à Berlin : fingerprinting audio (serveur d'empreintes Echoprint / Echonest), lecteur audio C++ avec flux chiffré, tests offensifs internes. Partenariats Echonest, Gracenote, Orange Labs, LIP6.",
+          en: "Built Deezer's R&D unit in Berlin: audio fingerprinting (Echoprint / Echonest print server), C++ audio player with an encrypted stream, internal offensive testing. Partnerships with Echonest, Gracenote, Orange Labs, LIP6.",
         },
       },
     ],
