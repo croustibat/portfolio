@@ -11,6 +11,8 @@ export type Project = {
   links?: { label: I18nText; href: string }[];
   highlights: { fr: string[]; en: string[] };
   cover?: string;
+  /** Listed first on the home page, as a professional reference. */
+  featured?: boolean;
   mac?: MacApp;
 };
 
@@ -544,6 +546,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tolery",
+    featured: true,
     name: {
       fr: "Tolery.io",
       en: "Tolery.io",
@@ -614,6 +617,7 @@ export const projects: Project[] = [
   },
   {
     slug: "filament-job-monitor",
+    featured: true,
     name: {
       fr: "Filament Jobs Monitor",
       en: "Filament Jobs Monitor",
@@ -650,6 +654,7 @@ export const projects: Project[] = [
   },
   {
     slug: "deezer-rnd",
+    featured: true,
     name: {
       fr: "Deezer — Cellule R&D",
       en: "Deezer — R&D Unit",
@@ -658,10 +663,10 @@ export const projects: Project[] = [
     status: "Shipped",
     year: "2012-2013",
     oneLiner: {
-      fr: "Création et pilotage d'une cellule R&D à Berlin — recommandation musicale, partenariats académiques et industriels.",
-      en: "Creation and management of an R&D unit in Berlin — music recommendation, academic and industry partnerships.",
+      fr: "Création d'une cellule R&D à Berlin — lecteur audio C/C++ sécurisé, empreintes audio, partenariats de recherche.",
+      en: "Creation of an R&D unit in Berlin — secure C/C++ audio player, audio fingerprinting, research partnerships.",
     },
-    tags: ["R&D", "Data", "C/C++", "Partenariats", "Recrutement"],
+    tags: ["R&D", "C/C++", "Audio", "Data", "Partenariats"],
     cover: "/images/projects/deezer.jpeg",
     highlights: {
       fr: [
@@ -682,6 +687,7 @@ export const projects: Project[] = [
   },
   {
     slug: "matiere-noire",
+    featured: true,
     name: {
       fr: "Matière Noire",
       en: "Matière Noire",

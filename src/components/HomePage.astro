@@ -7,6 +7,8 @@ import { musicProjects } from "../data/music";
 import type { Locale } from "../i18n";
 import { pick } from "../i18n";
 
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
 const highlightedMusic = musicProjects.filter((p) => p.highlight).slice(0, 3);
 
 const { locale } = Astro.props as { locale: Locale };
@@ -17,16 +19,42 @@ const copy = {
     currentlyBuilding: "En ce moment :",
     currentProject: "LiquidMail",
     currentStatus: "Live",
-    heroTitle: "Je crée des apps et outils web —",
-    heroSubtitle: "de l'idée au déploiement.",
+    heroTitle: "Architecte logiciel & CTO —",
+    heroSubtitle: "avec la sécurité dès la conception.",
     heroDescription:
-      "Baptiste Bouillot, CTO et product engineer basé à Nantes. 15+ ans d'expérience entre startups, agences et projets perso. Je conçois et développe des applications web, des outils métier et des SaaS — du brief à la mise en production.",
+      "Baptiste Bouillot, freelance basé à Nantes. 20 ans de développement et d'architecture, dont 8 en direction technique. J'aide les équipes produit à concevoir leurs applications, à piloter leur technique et à intégrer la sécurité dans leur développement.",
     ctaWork: "Projets sélectionnés",
     ctaContact: "Discutons",
-    tags: ["Apps web", "SaaS", "Outils métier", "Open source"],
+    tags: ["Architecture", "CTO à temps partagé", "Sécurité applicative", "SaaS"],
     availability: "Basé à Nantes · Disponible pour des projets sélectionnés",
     workTitle: "Projets sélectionnés",
-    workDescription: "Les projets qui représentent le mieux ce que je fais aujourd'hui.",
+    workDescription: "Direction technique, architecture et R&D.",
+    securityTitle: "Sécurité",
+    securityDescription: "Un fil présent depuis mes études, côté réseau, code et équipes.",
+    securityItems: [
+      {
+        label: "Sites et serveurs",
+        context: "Freelance",
+        description: "Nettoyage et sécurisation de sites WordPress et de serveurs Linux pour des entreprises et des associations.",
+      },
+      {
+        label: "Sensibilisation",
+        context: "Dernier Cri",
+        description: "Politique de sensibilisation à la cybersécurité et formation des équipes aux attaques possibles.",
+      },
+      {
+        label: "Dépendances logicielles",
+        context: "Open source",
+        description: "Composer Check, un outil qui signale en intégration continue les paquets PHP obsolètes et vulnérables.",
+      },
+      {
+        label: "Sécurité réseau",
+        context: "Mémoire d'ingénieur",
+        description: "Sécurisation du réseau public d'une cité universitaire avec un serveur RADIUS.",
+      },
+    ],
+    moreTitle: "Produits et expérimentations",
+    moreDescription: "Ce que je construis pour moi : apps macOS, SaaS et jeux.",
     ossTitle: "Open source",
     ossDescription: "Des packages que je maintiens et livre à la communauté.",
     ossCards: [
@@ -43,17 +71,17 @@ const copy = {
         href: "https://github.com/croustibat/zed-for-laravel",
       },
       {
-        label: "Pinpoint",
-        value: "14★",
-        description: "Capture d'écran + prompts pour agents IA. SwiftUI, natif macOS.",
-        href: "https://github.com/croustibat/Pinpoint",
+        label: "Composer Check",
+        value: "CLI + CI",
+        description: "Repère les dépendances PHP obsolètes et vulnérables, en local ou en intégration continue.",
+        href: "https://github.com/croustibat/composer-check",
       },
     ],
     musicTitle: "Création musicale",
     musicDescription: "30 ans de pratique. Même approche que le code : itération, rigueur, énergie.",
     musicCta: "Voir tout",
-    contactTitle: "Construisons quelque chose d'utile.",
-    contactDescription: "Si vous cherchez un builder qui shippe, itère et soigne le craft.",
+    contactTitle: "Parlons de votre projet.",
+    contactDescription: "Architecture, direction technique à temps partagé ou sécurité applicative, en télétravail.",
     contactCtaEmail: "M'écrire",
     contactLinkedIn: "LinkedIn",
     contactGitHub: "GitHub",
@@ -63,16 +91,42 @@ const copy = {
     currentlyBuilding: "Currently building:",
     currentProject: "LiquidMail",
     currentStatus: "Live",
-    heroTitle: "I build web apps & tools —",
-    heroSubtitle: "from idea to deployment.",
+    heroTitle: "Software architect & CTO —",
+    heroSubtitle: "with security from the design stage.",
     heroDescription:
-      "Baptiste Bouillot, CTO and product engineer based in Nantes, France. 15+ years of experience across startups, agencies and personal projects. I design and develop web applications, business tools and SaaS — from brief to production.",
+      "Baptiste Bouillot, freelancer based in Nantes, France. 20 years of software development and architecture, including 8 as a technical director. I help product teams design their applications, run their engineering and build security into their development.",
     ctaWork: "Selected work",
     ctaContact: "Let's talk",
-    tags: ["Web apps", "SaaS", "Business tools", "Open-source"],
+    tags: ["Architecture", "Fractional CTO", "Application security", "SaaS"],
     availability: "Based in Nantes, France · Available for selected projects",
     workTitle: "Selected work",
-    workDescription: "The projects that best represent what I do today.",
+    workDescription: "Technical leadership, architecture and R&D.",
+    securityTitle: "Security",
+    securityDescription: "A constant since my studies, across networks, code and teams.",
+    securityItems: [
+      {
+        label: "Websites and servers",
+        context: "Freelance",
+        description: "Cleaning up and securing WordPress sites and Linux servers for companies and non-profits.",
+      },
+      {
+        label: "Awareness",
+        context: "Dernier Cri",
+        description: "Security awareness policy and team training on likely attacks.",
+      },
+      {
+        label: "Software dependencies",
+        context: "Open source",
+        description: "Composer Check, a tool that flags outdated and vulnerable PHP packages in CI.",
+      },
+      {
+        label: "Network security",
+        context: "Engineering dissertation",
+        description: "Securing the public network of a university residence with a RADIUS server.",
+      },
+    ],
+    moreTitle: "Products and experiments",
+    moreDescription: "What I build for myself: macOS apps, SaaS and games.",
     ossTitle: "Open-source",
     ossDescription: "Packages I maintain and ship to the community.",
     ossCards: [
@@ -89,17 +143,17 @@ const copy = {
         href: "https://github.com/croustibat/zed-for-laravel",
       },
       {
-        label: "Pinpoint",
-        value: "14★",
-        description: "Screen capture + prompts for AI agents. SwiftUI, native macOS.",
-        href: "https://github.com/croustibat/Pinpoint",
+        label: "Composer Check",
+        value: "CLI + CI",
+        description: "Flags outdated and vulnerable PHP dependencies, locally or in CI.",
+        href: "https://github.com/croustibat/composer-check",
       },
     ],
     musicTitle: "Music",
     musicDescription: "30 years of practice. Same approach as code: iteration, rigor, energy.",
     musicCta: "View all",
-    contactTitle: "Let's build something useful.",
-    contactDescription: "If you want a builder who ships, iterates, and cares about craft.",
+    contactTitle: "Let's talk about your project.",
+    contactDescription: "Architecture, fractional CTO or application security, working remotely.",
     contactCtaEmail: "Email me",
     contactLinkedIn: "LinkedIn",
     contactGitHub: "GitHub",
@@ -157,7 +211,7 @@ const t = copy[locale];
       </div>
 
       <h1 id="hero-title" class="animate-on-scroll stagger-1">
-        <span class="block font-(family-name:--font-bricolage) text-5xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-7xl md:leading-[0.95]">
+        <span class="block font-(family-name:--font-bricolage) text-5xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-6xl md:leading-[0.95]">
           {t.heroTitle.replace('—', '')}
         </span>
         <span class="mt-2 block bg-gradient-to-r from-[rgb(var(--accent))] via-[rgb(var(--accent-secondary))] to-[rgb(var(--accent-tertiary))] bg-clip-text text-3xl font-light italic text-transparent md:text-5xl">
@@ -202,6 +256,30 @@ const t = copy[locale];
   </div>
 </section>
 
+{/* SECURITY */}
+<section id="security" class="relative py-16" aria-labelledby="security-title">
+  <div class="absolute left-0 right-0 top-0 flex items-center gap-4">
+    <div class="h-px flex-1 bg-gradient-to-r from-transparent via-[rgb(var(--border))] to-transparent"></div>
+  </div>
+
+  <div class="animate-on-scroll">
+    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">00</span>
+    <h2 id="security-title" class="mt-2 text-3xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-4xl">{t.securityTitle}</h2>
+    <p class="mt-3 max-w-md text-[rgb(var(--text-secondary))]">{t.securityDescription}</p>
+  </div>
+
+  <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+    {t.securityItems.map((item) => (
+      <div class="animate-on-scroll border-t border-[rgb(var(--border))] pt-4">
+        <dt class="font-semibold text-[rgb(var(--text-primary))]">
+          {item.label} <span class="font-normal text-[rgb(var(--text-secondary))]">· {item.context}</span>
+        </dt>
+        <dd class="mt-2 text-sm leading-relaxed text-[rgb(var(--text-secondary))]">{item.description}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
 {/* CAREER JOURNEY MAP */}
 <JourneyMap locale={locale} />
 
@@ -213,13 +291,13 @@ const t = copy[locale];
   </div>
 
   <div class="animate-on-scroll">
-    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">01</span>
+    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">02</span>
     <h2 id="work-title" class="mt-2 text-3xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-4xl">{t.workTitle}</h2>
     <p class="mt-3 max-w-md text-[rgb(var(--text-secondary))]">{t.workDescription}</p>
   </div>
 
   <div class="mt-10 grid gap-6 md:grid-cols-2">
-    {projects.map((p, index) => <ProjectCard p={p} locale={locale} index={index} />)}
+    {featured.map((p, index) => <ProjectCard p={p} locale={locale} index={index} />)}
   </div>
 </section>
 
@@ -230,7 +308,7 @@ const t = copy[locale];
   </div>
 
   <div class="animate-on-scroll">
-    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">02</span>
+    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">03</span>
     <h2 id="oss-title" class="mt-2 text-3xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-4xl">{t.ossTitle}</h2>
     <p class="mt-3 max-w-md text-[rgb(var(--text-secondary))]">{t.ossDescription}</p>
   </div>
@@ -264,6 +342,23 @@ const t = copy[locale];
   </div>
 </section>
 
+{/* PRODUCTS & EXPERIMENTS */}
+<section id="more" class="relative py-16" aria-labelledby="more-title">
+  <div class="absolute left-0 right-0 top-0 flex items-center gap-4">
+    <div class="h-px flex-1 bg-gradient-to-r from-transparent via-[rgb(var(--border))] to-transparent"></div>
+  </div>
+
+  <div class="animate-on-scroll">
+    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent))]">04</span>
+    <h2 id="more-title" class="mt-2 text-3xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-4xl">{t.moreTitle}</h2>
+    <p class="mt-3 max-w-md text-[rgb(var(--text-secondary))]">{t.moreDescription}</p>
+  </div>
+
+  <div class="mt-10 grid gap-6 md:grid-cols-2">
+    {others.map((p, index) => <ProjectCard p={p} locale={locale} index={index} />)}
+  </div>
+</section>
+
 {/* MUSIC - Expressive section */}
 <section id="music" class="relative py-16" aria-labelledby="music-title">
   <div class="absolute left-0 right-0 top-0 flex items-center gap-4">
@@ -271,7 +366,7 @@ const t = copy[locale];
   </div>
 
   <div class="animate-on-scroll">
-    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent-secondary))]">03</span>
+    <span class="text-xs font-medium uppercase tracking-widest text-[rgb(var(--accent-secondary))]">05</span>
     <h2 id="music-title" class="mt-2 text-3xl font-bold tracking-tight text-[rgb(var(--text-primary))] md:text-4xl">{t.musicTitle}</h2>
     <p class="mt-3 max-w-md text-[rgb(var(--text-secondary))]">{t.musicDescription}</p>
   </div>
@@ -318,7 +413,7 @@ const t = copy[locale];
     <div class="pointer-events-none absolute right-1/3 top-1/2 h-32 w-32 rounded-full bg-[rgb(var(--accent-tertiary))] opacity-10 blur-2xl"></div>
 
     <div class="relative">
-      <span class="text-xs font-medium uppercase tracking-widest text-zinc-500">04</span>
+      <span class="text-xs font-medium uppercase tracking-widest text-zinc-500">06</span>
       <h2 id="contact-title" class="mt-4 text-3xl font-bold tracking-tight text-white md:text-5xl">{t.contactTitle}</h2>
       <p class="mt-4 max-w-lg text-lg text-zinc-400">{t.contactDescription}</p>
 
